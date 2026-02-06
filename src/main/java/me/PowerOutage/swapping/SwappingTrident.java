@@ -31,7 +31,8 @@ public class SwappingTrident implements Listener {
             EntityType.PIG,
             EntityType.CHICKEN,
             EntityType.SHEEP,
-            EntityType.VILLAGER
+            EntityType.VILLAGER,
+            EntityType.IRON_GOLEM
     );
 
     private final Set<EntityType> projectileWhitelist = EnumSet.of(
@@ -107,8 +108,39 @@ public class SwappingTrident implements Listener {
     }
 
     private void spawnSwapEffect(Location loc) {
-        loc.getWorld().spawnParticle(Particle.PORTAL, loc.add(0,1,0), 30, 0.5, 1, 0.5, 0.1);
+        // Number of ticks for the smoke expansion
+        int duration = 10;
+        // Max radius of the smoke circle
+        double maxRadius = 1.5;
+
+        new BukkitRunnable() {
+            int tick = 0;
+
+            @Override
+            public void run() {
+                if (tick > duration) {
+                    cancel();
+                    return;
+                }
+
+                double radius = (maxRadius / duration) * tick; // expand gradually
+
+                // Spawn particles in a circle around the entity
+                for (double angle = 0; angle < 360; angle += 20) {
+                    double rad = Math.toRadians(angle);
+                    double x = Math.cos(rad) * radius;
+                    double z = Math.sin(rad) * radius;
+                    Location particleLoc = loc.clone().add(x, 1, z);
+                    loc.getWorld().spawnParticle(Particle.LARGE_SMOKE, particleLoc, 2, 0, 0, 0, 0.02);
+                    loc.getWorld().spawnParticle(Particle.CLOUD, particleLoc, 1, 0, 0, 0, 0.02);
+                }
+
+                tick++;
+            }
+        }.runTaskTimer(Swapping.getInstance(), 0L, 1L); // run every tick
     }
+
+
 
 
     private void playSwapSound(Entity entity) {
