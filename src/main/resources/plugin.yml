@@ -1,0 +1,7 @@
+name: untitled
+version: '1.0-SNAPSHOT'
+main: me.PowerOutage.swapping.Swapping
+api-version: '1.21'
+commands:
+  swaptrident:
+    description: Gives the Swap Trident
