@@ -10,14 +10,12 @@ public final class Swapping extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
-        // Register listener
         getServer().getPluginManager().registerEvents(
                 new SwappingTrident(),
                 this
         );
 
-        // Register command
-        getCommand("swaptrident")
+        getCommand("tridentofswapping")
                 .setExecutor(new GiveSwapTridentCommand());
     }
 

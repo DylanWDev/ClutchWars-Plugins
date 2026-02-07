@@ -1,7 +1,8 @@
-name: untitled
-version: '1.0-SNAPSHOT'
+name: TridentOfSwapping
+version: 1.0
 main: me.PowerOutage.swapping.Swapping
 api-version: '1.21'
+
 commands:
-  swaptrident:
-    description: Gives the Swap Trident
+  TridentOfSwapping:
+    description: Gives the TridentOfSwapping with optional uses
